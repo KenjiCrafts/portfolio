@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="custom-night">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Kenjicrafts Portfolio</title>
+        <meta name="description" content="Kenjicrafts — Roblox Builder and Level Designer." />
+        <meta property="og:title" content="Kenjicrafts — Portfolio" />
+        <meta property="og:description" content="Kenjicrafts — Roblox Builder and Level Designer." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="img/pdp/banner.jpg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="output.css" rel="stylesheet" />
+        <script type="module" src="js/enhanced_portfolio.js" defer></script>
+        <script src="js/theme.js" defer></script>
+    </head>
+    <body>
+        <div class="site-chroma" aria-hidden="true"></div>
+
+        <header class="site-header">
+            <nav class="main-nav" aria-label="Primary">
+                <a href="#home" class="nav-link active" data-target="home">home</a>
+                <span class="nav-separator" aria-hidden="true">|</span>
+                <a href="#experience" class="nav-link" data-target="experience">experience</a>
+                <span class="nav-separator" aria-hidden="true">|</span>
+                <a href="#creations" class="nav-link" data-target="creations">creations</a>
+            </nav>
+        </header>
+
+        <main class="page-shell">
+            <section id="home" class="home-section" data-scroll-section>
+                <div class="hero-block reveal">
+                    <div class="hero-banner-shell">
+                        <div id="hero-banner-glow" class="hero-banner-glow" aria-hidden="true"></div>
+                        <div class="hero-banner">
+                            <img id="hero-banner-blur" class="hero-banner-blur" alt="" aria-hidden="true" />
+                            <img id="hero-banner-image" class="hero-banner-image" alt="Portfolio banner" />
+                            <div class="hero-overlay">
+                            <p id="hero-eyebrow" class="hero-eyebrow"></p>
+                            <h1 id="hero-name" class="hero-name"></h1>
+                            <div class="hero-ornament"><span></span></div>
+                            <p id="hero-subtitle" class="hero-subtitle"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-copy">
+                        <p id="hero-tagline" class="hero-tagline"></p>
+                        <div id="hero-actions" class="hero-actions"></div>
+                    </div>
+                </div>
+
+                <div class="gamejams-block reveal">
+                    <p class="gamejams-heading">Participated in gamejams :</p>
+                    <div id="gamejams-grid" class="gamejams-grid"></div>
+                </div>
+
+                <div class="about-block reveal">
+                    <div class="about-layout">
+                        <div class="warped-grid" aria-hidden="true">
+                            <div class="globe-grid">
+                                <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="presentation">
+                                    <g class="globe-grid-lines" fill="none" stroke="currentColor" stroke-width="0.35">
+                                        <circle cx="100" cy="100" r="88" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="18" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="36" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="54" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="72" />
+                                        <ellipse cx="100" cy="100" rx="18" ry="88" />
+                                        <ellipse cx="100" cy="100" rx="36" ry="88" />
+                                        <ellipse cx="100" cy="100" rx="54" ry="88" />
+                                        <ellipse cx="100" cy="100" rx="72" ry="88" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="18" transform="rotate(30 100 100)" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="18" transform="rotate(60 100 100)" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="18" transform="rotate(120 100 100)" />
+                                        <ellipse cx="100" cy="100" rx="88" ry="18" transform="rotate(150 100 100)" />
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="about-photo-frame">
+                            <img id="about-image" class="about-image" alt="About portrait" />
+                        </div>
+
+                        <div class="about-copy">
+                            <p class="section-kicker"></p>
+                            <h2 id="about-title" class="section-title"></h2>
+                            <div class="section-divider"></div>
+                            <div id="about-paragraphs" class="about-paragraphs"></div>
+                        </div>
+
+                        <div id="about-side-label" class="about-side-label" aria-hidden="true">
+                            <div class="about-side-track">
+                                <span class="about-side-text"></span>
+                                <span class="about-side-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="portfolio-section" data-scroll-section>
+                <div class="section-heading reveal">
+                    <p class="section-kicker" data-section-label="experience"></p>
+                    <h2 class="section-title" data-section-title="experience"></h2>
+                    <p class="section-description" data-section-description="experience"></p>
+                </div>
+                <div id="experience-container" class="project-list"></div>
+            </section>
+
+            <section id="creations" class="portfolio-section" data-scroll-section>
+                <div class="section-heading reveal">
+                    <p class="section-kicker" data-section-label="creations"></p>
+                    <h2 class="section-title" data-section-title="creations"></h2>
+                    <p class="section-description" data-section-description="creations"></p>
+                </div>
+                <div id="creations-container" class="project-list"></div>
+            </section>
+        </main>
+
+        <div id="media-lightbox" class="media-lightbox hidden" aria-hidden="true">
+            <button type="button" class="media-lightbox-backdrop" aria-label="Close image"></button>
+            <img id="media-lightbox-image" class="media-lightbox-image" alt="" />
+        </div>
+
+        <div id="popup" class="popup hidden">
+            <div class="popup-backdrop"></div>
+            <div class="popup-panel" data-popup-container>
+                <div class="popup-header">
+                    <div>
+                        <p class="popup-kicker">project sheet</p>
+                        <h3 id="popup-title" class="popup-title">Project</h3>
+                    </div>
+                    <button id="popup-close" class="popup-close" type="button" aria-label="Close project details">close</button>
+                </div>
+                <div id="popup-content" class="popup-content"></div>
+            </div>
+        </div>
+    </body>
+</html>
