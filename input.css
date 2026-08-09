@@ -921,6 +921,21 @@ body::before {
   line-height: 1.7;
 }
 
+.project-copy a,
+.fact-list a,
+.popup-copy-block a,
+.popup-detail-text a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.project-copy a:visited,
+.fact-list a:visited,
+.popup-copy-block a:visited,
+.popup-detail-text a:visited {
+  color: #551a8b;
+}
+
 .tool-chip {
   padding: 0.45rem 0.9rem;
   border-radius: 999px;

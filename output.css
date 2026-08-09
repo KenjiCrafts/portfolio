@@ -1063,12 +1063,6 @@ html {
   }
 }
 
-.card.compact .card-body {
-  padding: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
 .carousel::-webkit-scrollbar {
   display: none;
 }
@@ -1407,6 +1401,10 @@ html {
 .join.join-horizontal > :where(*:not(:first-child)):is(.btn) {
   margin-inline-start: calc(var(--border-btn) * -1);
   margin-top: 0px;
+}
+
+.inline {
+  display: inline;
 }
 
 .\!grid {
@@ -2359,6 +2357,21 @@ body::before {
   padding-left: 1.2rem;
   color: rgba(247, 243, 234, 0.82);
   line-height: 1.7;
+}
+
+.project-copy a,
+.fact-list a,
+.popup-copy-block a,
+.popup-detail-text a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.project-copy a:visited,
+.fact-list a:visited,
+.popup-copy-block a:visited,
+.popup-detail-text a:visited {
+  color: #551a8b;
 }
 
 .tool-chip {

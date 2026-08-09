@@ -33,6 +33,25 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+function formatTextWithLinks(value) {
+    return String(value).replace(
+        /<a\s+([^>]*?)>(.*?)<\/a>/gi,
+        (fullMatch, attributes, label) => {
+            const hrefMatch = attributes.match(/href\s*=\s*(["'])(.*?)\1/i);
+            if (!hrefMatch) {
+                return escapeHtml(fullMatch);
+            }
+
+            return `<a href="${escapeHtml(hrefMatch[2])}" target="_blank" rel="noreferrer noopener">${escapeHtml(label)}</a>`;
+        }
+    ).split(/(<a\s[^>]*>.*?<\/a>)/gi).map((part) => {
+        if (/^<a\s/i.test(part)) {
+            return part;
+        }
+        return escapeHtml(part);
+    }).join('');
+}
+
 function isVideoSource(src) {
     return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(src || ''));
 }
@@ -422,7 +441,7 @@ function createProjectLine(project) {
     article.dataset.projectId = project.id;
 
     const factsMarkup = project.facts.length
-        ? `<ul class="fact-list">${project.facts.map((fact) => `<li>${escapeHtml(fact)}</li>`).join('')}</ul>`
+        ? `<ul class="fact-list">${project.facts.map((fact) => `<li>${formatTextWithLinks(fact)}</li>`).join('')}</ul>`
         : '';
 
     article.innerHTML = `
@@ -445,7 +464,7 @@ function createProjectLine(project) {
         <div class="project-copy">
             <p class="project-meta">${escapeHtml([project.role, project.year].filter(Boolean).join(' • '))}</p>
             <h3 class="project-title">${escapeHtml(project.title)}</h3>
-            <p class="project-description">${escapeHtml(project.description)}</p>
+            <p class="project-description">${formatTextWithLinks(project.description)}</p>
             ${factsMarkup}
         </div>
     `;
@@ -778,15 +797,11 @@ function renderPopupMedia(project) {
 
 function renderPopupBase(project) {
     const detailsMarkup = project.details.length
-        ? project.details.map((detail) => `<p>${escapeHtml(detail)}</p>`).join('')
+        ? project.details.map((detail) => `<p>${formatTextWithLinks(detail)}</p>`).join('')
         : '';
 
     const factsMarkup = project.facts.length
-        ? `<ul class="fact-list popup-facts">${project.facts.map((fact) => `<li>${escapeHtml(fact)}</li>`).join('')}</ul>`
-        : '';
-
-    const linksMarkup = project.links.length
-        ? `<div class="project-actions">${project.links.map((link) => `<a class="detail-button detail-button-ghost" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer noopener">${escapeHtml(link.label)}</a>`).join('')}</div>`
+        ? `<ul class="fact-list popup-facts">${project.facts.map((fact) => `<li>${formatTextWithLinks(fact)}</li>`).join('')}</ul>`
         : '';
 
     return `
@@ -797,12 +812,11 @@ function renderPopupBase(project) {
             <div class="popup-copy-block">
                 <p class="project-meta">${escapeHtml([project.role, project.year].filter(Boolean).join(' • '))}</p>
                 <h4>${escapeHtml(project.title)}</h4>
-                <p class="popup-description">${escapeHtml(project.description)}</p>
+                <p class="popup-description">${formatTextWithLinks(project.description)}</p>
                 <div class="popup-detail-text">
                     ${detailsMarkup}
                 </div>
                 ${factsMarkup}
-                ${linksMarkup}
                 <div class="markdown-content" data-markdown-slot></div>
             </div>
         </div>

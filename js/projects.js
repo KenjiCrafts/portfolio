@@ -6,6 +6,7 @@ Simple fields:
 - images: several images or videos
 - video: one video
 - videos: several videos
+- inline links in text: 'Play here : <a href="https://...">Obby Shuffle</a>'
 
 */
 
@@ -122,7 +123,7 @@ export const projects = [
         facts: [
             'In the month of May 2026, i got hired for a game named Obby Roulette (now called Obby Shuffle), that reached over 1 million visits in only a few months of its release.',
             'I heavily still value this project as one of my favorites ive been apart of as the development process was really enjoyable and during my creations release, i received an overwhelming amount of compliments from the community.',
-            'Play here : https://www.roblox.com/games/111984607792299/Obby-Shuffle'
+            '<a href="https://www.roblox.com/games/111984607792299/Obby-Shuffle">Click here to play the game</a>'
         ],
         tools: ['Level Flow', 'Iteration', 'World Building'],
         image: ['img/obby.png', 'img/lobby.png', 'img/overall.png']
