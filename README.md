@@ -35,10 +35,10 @@ cd portfolio
 npm install
 ```
 
-### 5. Build CSS
+### 5. Build CSS (new termminal)
 
 ```bash
-npm run build:once
+npm run build
 ```
 
 (compiles `input.css` → `output.css`)

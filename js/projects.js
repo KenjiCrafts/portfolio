@@ -40,7 +40,7 @@ export const portfolio = {
     gamejams: [
         {
             name: 'Roblox Inspire 2026',
-            image: ''
+            image: 'img/inspire.png'
         },
         {
             name: 'RSC Game Jam 2026',
