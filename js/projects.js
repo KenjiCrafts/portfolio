@@ -15,7 +15,7 @@ export const portfolio = {
     hero: {
         eyebrow: 'roblox builder and level designer',
         name: 'kenjicrafts',
-        subtitle: 'Roblox Builder • Level Designer',
+        subtitle: 'Roblox Builder • World Builder',
         tagline: '',
         image: 'img/banner.mp4',
         primaryAction: null
@@ -43,14 +43,14 @@ export const portfolio = {
             image: 'img/inspire.png'
         },
         {
-            name: 'RSC Game Jam 2026',
-            image: ''
+            name: 'RSC GameJam 2026',
+            image: 'img/rscjam.png'
         }
     ],
     sections: [
         {
             id: 'experience',
-            navLabel: 'experience',
+            navLabel: 'My Building',
             kicker: '',
             title: 'Experience',
             description: ''
@@ -67,6 +67,7 @@ export const portfolio = {
 };
 
 export const projects = [
+    // project 1
     {
         id: 'obby-minigames-lobby',
         section: 'creations',
@@ -86,6 +87,7 @@ export const projects = [
         tools: ['Roblox Studio', 'Set Dressing', 'Lighting'],
         images: ['img/hl3.png', 'img/hl3_B.png']
     },
+    // project 2
     {
         id: 'scene-study-forest-board',
         section: 'creations',
@@ -105,13 +107,33 @@ export const projects = [
         tools: ['Composition', 'Color Blocking', 'Prop Work'],
         images: ['img/hobby.png'],
     },
+    // project 3
     {
         id: 'builder-journey',
         section: 'experience',
-        title: 'Builder Journey',
-        role: 'Learning Path',
-        year: '2024 - now',
-        description: 'A compact summary of how I moved from curiosity to building complete scenes in Roblox Studio.',
+        title: 'Obby Shuffle',
+        role: 'GameDev Experience',
+        year: '2026 - now',
+        description: 'From passion projects to FrontPage.',
+        details: [
+            'I started by recreating simple scenes, then focused on decoration, and now I spend more time thinking about player movement and how spaces communicate direction.',
+            'Each new build is a way to improve flow, detail balance and visual identity.'
+        ],
+        facts: [
+            'In the month of May 2026, i got hired for a game named Obby Roulette (now called Obby Shuffle), that reached over 1 million visits in only a few months of its release.',
+            'I heavily still value this project as one of my favorites ive been apart of as the development process was really enjoyable and during my creations release, i received an overwhelming amount of compliments from the community.',
+            'Play here : https://www.roblox.com/games/111984607792299/Obby-Shuffle'
+        ],
+        tools: ['Level Flow', 'Iteration', 'World Building'],
+        image: ['img/obby.png', 'img/lobby.png', 'img/overall.png']
+    },
+        {
+        id: 'builder-journey',
+        section: 'experience',
+        title: 'Mayor of Honor',
+        role: 'GameDev Experience',
+        year: '2026 - now',
+        description: 'Made under 72H for the RDC 2026 inspire gamejam',
         details: [
             'I started by recreating simple scenes, then focused on decoration, and now I spend more time thinking about player movement and how spaces communicate direction.',
             'Each new build is a way to improve flow, detail balance and visual identity.'
