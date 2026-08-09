@@ -499,7 +499,7 @@ function initializeCarousel(root) {
     const dotsContainer = root.querySelector('.carousel-dots');
     const prevButton = root.querySelector('.carousel-nav-prev');
     const nextButton = root.querySelector('.carousel-nav-next');
-    const AUTO_MS = 5000;
+    const AUTO_MS = 18000;
     let activeIndex = 0;
     let timerId = null;
     let isVisible = true;
