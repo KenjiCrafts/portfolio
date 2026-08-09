@@ -59,7 +59,7 @@ export const portfolio = {
             id: 'creations',
             navLabel: 'creations',
             kicker: '',
-            title: 'Built Spaces',
+            title: 'Passion Projects',
             description: ''
         }
     ],
@@ -71,10 +71,10 @@ export const projects = [
     {
         id: 'obby-minigames-lobby',
         section: 'creations',
-        title: 'Obby Minigames Lobby',
-        role: 'Environment Build',
-        year: '2024',
-        description: 'A welcoming lobby scene focused on silhouette, readable paths and a playful first impression for players entering the game.',
+        title: 'Plantopia',
+        role: 'Detailed',
+        year: '2026',
+        description: 'A myth game focalized on surrealism',
         details: [
             'This kind of build is where I focus on first read: where players look first, where they walk first and which shapes help the space feel alive without becoming noisy.',
             'The goal is simple: one strong focal point, clean navigation and enough decoration to make the place memorable.'
@@ -125,7 +125,7 @@ export const projects = [
             'Play here : https://www.roblox.com/games/111984607792299/Obby-Shuffle'
         ],
         tools: ['Level Flow', 'Iteration', 'World Building'],
-        image: ['img/obby.png', 'img/lobby.png', 'img/overall.png']
+        image: ['img/obby.png', 'img/lobby.png', 'img/overall.png', 'img/banner.mp4']
     },
         {
         id: 'builder-journey',
@@ -139,11 +139,11 @@ export const projects = [
             'Each new build is a way to improve flow, detail balance and visual identity.'
         ],
         facts: [
-            'Started building seriously after getting a first laptop.',
-            'Main focus today: layout clarity and world atmosphere.',
-            'Still learning through practice projects and iteration.'
+            'Mayor of Honor is a game me and @Chaelpix made as a submission for the inspire 2026 gamejam.',
+            'This game is where i mostly learnt about terrain generation and lighting.',
+            'Id consider this one of my proudest finished works.'
         ],
         tools: ['Level Flow', 'Iteration', 'World Building'],
-        image: ['img/tcfae.png', 'img/hobby.png', 'img/tcfae.png']
+        image: ['img/moh1.png', 'img/moh2.png', 'img/mayorofhonor.mp4']
     }
 ];
