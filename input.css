@@ -19,11 +19,13 @@
 html {
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
   background:
     radial-gradient(circle at top center, rgba(194, 112, 36, 0.22), transparent 20%),
     radial-gradient(circle at 80% 10%, rgba(60, 104, 76, 0.18), transparent 18%),
@@ -129,6 +131,8 @@ body::before {
 
 .page-shell {
   padding: 0 0 6rem;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .home-section,
@@ -151,6 +155,7 @@ body::before {
 
 .hero-banner-shell {
   position: relative;
+  overflow: hidden;
 }
 
 .hero-banner-shell--video {
@@ -682,6 +687,7 @@ body::before {
   height: clamp(18rem, 36vw, 28rem);
   perspective: 1400px;
   transform-style: preserve-3d;
+  overflow: hidden;
 }
 
 .carousel-glow {
@@ -1222,6 +1228,25 @@ body::before {
 
   .hero-name {
     letter-spacing: 0.1em;
+    overflow-wrap: anywhere;
+  }
+
+  .gamejams-grid {
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .about-side-label {
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .carousel-slide[data-pos="-2"] {
+    transform: translate3d(calc(-50% - 18%), -57%, -160px) rotateY(16deg) scale(0.78);
+  }
+
+  .carousel-slide[data-pos="2"] {
+    transform: translate3d(calc(-50% + 18%), -57%, -160px) rotateY(-16deg) scale(0.78);
   }
 
   .popup-content,

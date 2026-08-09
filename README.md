@@ -23,11 +23,11 @@ node -v
 npm -v
 ```
 
-### 3. Clone the repository
+### 3. Clone the repository (once)
 
 ```bash
 git clone https://github.com/KenjiCrafts/portfolio.git
-cd portfolio_kenji
+cd portfolio
 ```
 ### 4. Install project dependencies
 
