@@ -75,39 +75,21 @@ export const projects = [
         title: 'Plantopia',
         role: 'Detailed',
         year: '2026',
-        description: 'A myth game focalized on surrealism',
+        description: 'A myth game focalized on surrealism.',
         details: [
             'This kind of build is where I focus on first read: where players look first, where they walk first and which shapes help the space feel alive without becoming noisy.',
             'The goal is simple: one strong focal point, clean navigation and enough decoration to make the place memorable.'
         ],
         facts: [
-            'Shop facade used as main anchor point.',
-            'Large sign and framing props help guide the eye.',
-            'Atmosphere comes from warm wood colors against strong green terrain.'
+            'Contributor for this myth project.',
+            'The game focalizes itself on lighting based builds and eerieness, which i think i personally nailed.',
+            ''
         ],
         tools: ['Roblox Studio', 'Set Dressing', 'Lighting'],
         images: ['img/hl3.png', 'img/hl3_B.png']
     },
     // project 2
-    {
-        id: 'scene-study-forest-board',
-        section: 'creations',
-        title: 'Scene Study: Forest Board',
-        role: 'Decorating Practice',
-        year: '2024',
-        description: 'A smaller practice build used to explore framing, prop placement and contrast between simple geometry and rich texture.',
-        details: [
-            'I use small scene studies like this to test ideas quickly before putting them into a larger level.',
-            'It helps me experiment with composition and understand what details actually matter on screen.'
-        ],
-        facts: [
-            'Simple shapes keep the scene readable.',
-            'Strong border frame gives the image a clear focal zone.',
-            'Built to practice clean color separation.'
-        ],
-        tools: ['Composition', 'Color Blocking', 'Prop Work'],
-        images: ['img/hobby.png'],
-    },
+
     // project 3
     {
         id: 'builder-journey',
