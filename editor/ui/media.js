@@ -1,5 +1,6 @@
 // Graphics: how a project stores them, uploading, and the picker.
 import { request } from './store.js';
+import { prepare } from './web-copy.js';
 
 const VIDEO = /\.(mp4|webm|ogg|mov)$/i;
 export const isVideo = (path) => VIDEO.test(path);
@@ -35,6 +36,7 @@ export async function uploadFiles(files, { imagesOnly = false, onProgress, onErr
         onProgress(`Adding ${file.name}${files.length > 1 ? ` (${index + 1} of ${files.length})` : ''}`);
         try {
             const result = await request(`/api/files?name=${encodeURIComponent(file.name)}`, { method: 'POST', body: file });
+            await prepare(result.path);
             paths.push(result.path);
         } catch (error) {
             onError(error.message);

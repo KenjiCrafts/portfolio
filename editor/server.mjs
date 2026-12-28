@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseContent, versionOf, writeContent } from './content.mjs';
 import { createPublisher } from './publish.mjs';
+import { createWebMedia, isWebCopy } from './web-media.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(process.env.PORTFOLIO_ROOT || path.join(HERE, '..'));
@@ -27,6 +28,7 @@ const TYPES = {
 };
 
 const publisher = createPublisher(ROOT);
+const webMedia = createWebMedia(ROOT);
 let backedUp = false;
 
 class HttpError extends Error {
@@ -62,12 +64,13 @@ async function readBody(req, limit) {
 async function listFiles() {
     const entries = await fsp.readdir(IMG, { withFileTypes: true, recursive: true });
     const files = entries.filter((entry) => entry.isFile() && MEDIA.test(entry.name));
-    return Promise.all(files.map(async (entry) => {
+    const listed = await Promise.all(files.map(async (entry) => {
         const full = path.join(entry.parentPath || entry.path, entry.name);
         const stat = await fsp.stat(full);
         const relative = path.relative(ROOT, full).split(path.sep).join('/');
         return { path: relative, size: stat.size, added: stat.mtimeMs };
     }));
+    return listed.filter((file) => !isWebCopy(file.path));
 }
 
 async function getState() {
@@ -119,6 +122,12 @@ async function addFile(requested, data) {
     return { path: `img/${name}` };
 }
 
+async function saveWebCopy(requested, copy) {
+    const file = (await listFiles()).find((item) => item.path === requested);
+    if (!file) throw new HttpError(404, 'This file is already gone.');
+    return webMedia.save(file, copy);
+}
+
 async function removeFile(requested) {
     const file = (await listFiles()).find((item) => item.path === requested);
     if (!file) throw new HttpError(404, 'This file is already gone.');
@@ -130,6 +139,7 @@ async function removeFile(requested) {
     }
     await fsp.mkdir(BACKUP, { recursive: true });
     await fsp.rename(path.join(ROOT, file.path), path.join(BACKUP, `${stamp()}-${path.basename(file.path)}`));
+    await webMedia.pending(await listFiles()); // drops its light copy
     return {};
 }
 
@@ -145,6 +155,11 @@ const api = {
         return exclusive(() => addFile(url.searchParams.get('name') || '', data));
     },
     'DELETE /api/files': (req, url) => exclusive(() => removeFile(url.searchParams.get('path'))),
+    'GET /api/web-media': () => exclusive(async () => webMedia.pending(await listFiles())),
+    'POST /api/web-media': async (req, url) => {
+        const copy = JSON.parse((await readBody(req, MAX_FILE)).toString());
+        return exclusive(() => saveWebCopy(url.searchParams.get('path'), copy));
+    },
     'GET /api/changes': async () => publisher.summary(await fsp.readFile(CONTENT, 'utf8')),
     'POST /api/publish': () => exclusive(async () => publisher.publish(await fsp.readFile(CONTENT, 'utf8')))
 };

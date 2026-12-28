@@ -68,7 +68,11 @@ Opens the site in your browser, ready to edit (it works without `npm install`):
 - Click any text to change it. Select words in a project's text to turn them into a link.
 - Drop images or videos on a project, the banner, the photo or a gamejam. Drag thumbnails to reorder them.
 - Drop graphics on **Add project** to start a new project with them.
-- Changes save by themselves. **Publish** sends `js/projects.js` and `img/` to GitHub, which updates the site.
+- Changes save by themselves. **Publish** sends the texts and graphics to GitHub, which updates the site.
+
+Graphics stay in `img/` at full quality. The editor also makes a light copy of each in `img/web/` and lists them in
+`js/media.js`: the page shows the light copies, and clicking an image opens the original.
+After adding graphics by hand, open the editor once to make their copies.
 
 Earlier versions and deleted graphics are kept in `.editor-backup/`, on your computer only.
 The editor lives in `editor/` and is not part of the published site.

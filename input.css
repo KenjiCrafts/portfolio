@@ -1111,6 +1111,19 @@ body::before {
   transform: translateY(0);
 }
 
+.media-blur {
+  background-position: center;
+  background-size: cover;
+}
+
+.media-blur > img {
+  transition: opacity 400ms ease;
+}
+
+.media-blur.is-loading > img {
+  opacity: 0;
+}
+
 @media (max-width: 900px) {
   .project-line,
   .popup-layout,

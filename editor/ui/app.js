@@ -1,6 +1,7 @@
 import { createStore, request } from './store.js';
 import { createLibrary, uploadFiles } from './media.js';
 import { attachEditor } from './page.js';
+import { prepareMissing } from './web-copy.js';
 
 const $ = (selector) => document.querySelector(selector);
 const stage = $('#stage');
@@ -12,6 +13,7 @@ let refreshCount = 0;
 let toastTimer = 0;
 let changesTimer = 0;
 let changes = null;
+let preparing = Promise.resolve();
 
 function toast(message, { undo = false, error = false, actions = [] } = {}) {
     clearTimeout(toastTimer);
@@ -125,7 +127,7 @@ function pageReady(next, cancelled) {
             const waited = performance.now() - started;
             if (cancelled()) done(resolve, false);
             else if (rendered && (page.fonts.status === 'loaded' || waited > 1500)) done(resolve, true);
-            else if (waited > 15000) done(reject, new Error('The page did not load. The site needs an internet connection to start.'));
+            else if (waited > 15000) done(reject, new Error('The page did not load.'));
         }, 30);
         const done = (settle, value) => { clearInterval(timer); settle(value); };
     });
@@ -229,6 +231,7 @@ publishConfirm.addEventListener('click', async () => {
     publishClose.disabled = true;
     publishConfirm.textContent = 'Publishing';
     try {
+        await preparing;
         await store.flush();
         const { siteUrl } = await request('/api/publish', { method: 'POST' });
         publishTitle.textContent = 'Sent to GitHub';
@@ -270,4 +273,14 @@ window.addEventListener('focus', async () => {
     if (await store.changedOnDisk().catch(() => false)) await reload().catch(fail);
 });
 
-reload().catch((error) => stage.replaceChildren(line('p', error.message, 'failure')));
+// Graphics added by hand or by git get their light copy the next time the editor opens.
+async function catchUp() {
+    const made = await prepareMissing((message) => { status.textContent = message; }).catch((error) => console.warn(error.message));
+    if (!made) return;
+    status.textContent = 'Saved';
+    checkChanges();
+}
+
+reload()
+    .then(() => { preparing = catchUp(); })
+    .catch((error) => stage.replaceChildren(line('p', error.message, 'failure')));

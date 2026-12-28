@@ -1,9 +1,10 @@
 // What changed since the last publish, and sending it to GitHub.
-// Only js/projects.js and img/ are ever committed from here.
+// Only the content, the graphics and their light copies are ever committed from here.
 import { execFile } from 'node:child_process';
 import { parseContent } from './content.mjs';
+import { isWebCopy } from './web-media.mjs';
 
-const PATHS = ['js/projects.js', 'img'];
+const PATHS = ['js/projects.js', 'js/media.js', 'img'];
 const PUBLISH_BRANCHES = ['main', 'master'];
 
 export function createPublisher(root) {
@@ -51,7 +52,8 @@ export function createPublisher(root) {
         const { before, files, ...rest } = state;
         const contentChanged = files.some(([, file]) => file === 'js/projects.js');
         const items = contentChanged ? await describeContent(before, currentSource) : [];
-        items.push(...describeGraphics(files.filter(([, file]) => file.startsWith('img/'))));
+        items.push(...describeGraphics(files.filter(([, file]) => file.startsWith('img/') && !isWebCopy(file))));
+        if (!items.length && files.length) items.push('Lighter graphics for slow connections');
         return { ...rest, items };
     }
 

@@ -1,5 +1,5 @@
 import { portfolio, projects } from './projects.js';
-import { marked } from 'https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js';
+import { webMedia } from './media.js';
 
 const normalizedProjects = projects.map(normalizeProject);
 const projectMap = new Map(normalizedProjects.map((project) => [project.id, project]));
@@ -54,6 +54,35 @@ function formatTextWithLinks(value) {
 
 function isVideoSource(src) {
     return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(src || ''));
+}
+
+// The page shows light copies. The originals open when an image is clicked.
+function displaySrc(src) {
+    return webMedia[src]?.web || src;
+}
+
+function posterOf(src) {
+    return webMedia[src]?.web || '';
+}
+
+// Shows the tiny blurred version until the real graphic has fully arrived.
+function blurUp(element, src) {
+    const blur = webMedia[src]?.blur;
+    const frame = element.parentElement;
+    if (!blur || !frame || (element.tagName === 'IMG' && element.complete && element.naturalWidth)) {
+        return;
+    }
+
+    frame.style.backgroundImage = `url("${blur}")`;
+    frame.classList.add('media-blur');
+    if (element.tagName !== 'IMG') {
+        return; // a video covers its stand-in by itself
+    }
+
+    frame.classList.add('is-loading');
+    const reveal = () => frame.classList.remove('is-loading');
+    element.addEventListener('load', reveal, { once: true });
+    element.addEventListener('error', reveal, { once: true });
 }
 
 function inferMediaType(src) {
@@ -148,7 +177,9 @@ function normalizeMedia(project) {
         });
     });
 
-    const normalizedMedia = media.filter((entry) => Boolean(entry.src));
+    const normalizedMedia = media.filter((entry) => Boolean(entry.src)).map((entry) => (
+        entry.type === 'video' ? { ...entry, poster: project.poster || posterOf(entry.src) || entry.poster } : entry
+    ));
 
     if (normalizedMedia.length === 0) {
         return [{ type: 'placeholder', src: '', alt: project.title }];
@@ -267,6 +298,7 @@ function setHeroBannerMedia(src, poster = '') {
 
         bannerContainer.insertBefore(videoMain, overlay);
         bannerGlow.appendChild(videoGlow);
+        blurUp(videoMain, src);
 
         videoMain.play().catch(() => {});
         videoGlow.play().catch(() => {});
@@ -275,8 +307,38 @@ function setHeroBannerMedia(src, poster = '') {
 
     banner.hidden = false;
     bannerBlur.hidden = false;
-    banner.src = src;
-    bannerBlur.src = src;
+    banner.src = displaySrc(src);
+    bannerBlur.src = webMedia[src]?.blur || displaySrc(src);
+    blurUp(banner, src);
+}
+
+function alignSubtitleSeparator(subtitle) {
+    const align = () => {
+        subtitle.style.transform = '';
+        const text = subtitle.firstChild;
+        const separators = text?.nodeType === Node.TEXT_NODE ? [...text.data.matchAll(/\s[-–—•·|]\s/g)] : [];
+        if (separators.length !== 1) {
+            return;
+        }
+
+        const range = document.createRange();
+        range.selectNodeContents(subtitle);
+        const lines = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)));
+        if (lines.size > 1) {
+            return;
+        }
+
+        const start = separators[0].index + 1;
+        range.setStart(text, start);
+        range.setEnd(text, start + 1);
+        const separator = range.getBoundingClientRect();
+        const letterSpacing = parseFloat(getComputedStyle(subtitle).letterSpacing) || 0;
+        const diamond = document.querySelector('.hero-ornament span').getBoundingClientRect();
+        const shift = diamond.left + diamond.width / 2 - (separator.left + (separator.width - letterSpacing) / 2);
+        subtitle.style.transform = `translateX(${shift}px)`;
+    };
+
+    new ResizeObserver(align).observe(subtitle);
 }
 
 function renderHero() {
@@ -284,9 +346,10 @@ function renderHero() {
 
     document.getElementById('hero-name').textContent = hero.name || '';
     document.getElementById('hero-subtitle').textContent = hero.subtitle || '';
+    alignSubtitleSeparator(document.getElementById('hero-subtitle'));
     document.getElementById('hero-tagline').textContent = hero.tagline || '';
 
-    setHeroBannerMedia(hero.image, hero.poster || '');
+    setHeroBannerMedia(hero.image, hero.poster || posterOf(hero.image));
 
     const actions = document.getElementById('hero-actions');
     actions.innerHTML = '';
@@ -320,9 +383,10 @@ function renderGamejams() {
 
         if (jam.image) {
             const image = document.createElement('img');
-            image.src = jam.image;
+            image.src = displaySrc(jam.image);
             image.alt = jam.name || 'Gamejam';
             icon.appendChild(image);
+            blurUp(image, jam.image);
         }
 
         const name = document.createElement('p');
@@ -347,7 +411,8 @@ function renderAbout() {
 
     const image = document.getElementById('about-image');
     if (about.image) {
-        image.src = about.image;
+        image.src = displaySrc(about.image);
+        blurUp(image, about.image);
     }
 
     const paragraphs = document.getElementById('about-paragraphs');
@@ -406,7 +471,7 @@ function createMediaSlide(media, title) {
         const posterAttribute = media.poster ? ` poster="${escapeHtml(media.poster)}"` : '';
         return `
             <figure class="carousel-slide" data-media-type="video">
-                <video src="${escapeHtml(media.src)}"${posterAttribute} muted loop playsinline preload="metadata" aria-label="${escapeHtml(title)}"></video>
+                <video src="${escapeHtml(media.src)}"${posterAttribute} muted loop playsinline preload="none" aria-label="${escapeHtml(title)}"></video>
             </figure>
         `;
     }
@@ -423,7 +488,7 @@ function createMediaSlide(media, title) {
 
     return `
         <figure class="carousel-slide" data-media-type="image" data-lightbox-src="${escapeHtml(media.src)}" data-lightbox-alt="${escapeHtml(media.alt || title)}">
-            <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt || title)}" loading="lazy" draggable="false" />
+            <img src="${escapeHtml(displaySrc(media.src))}" alt="${escapeHtml(media.alt || title)}" loading="lazy" draggable="false" />
         </figure>
     `;
 }
@@ -462,6 +527,12 @@ function createProjectLine(project) {
         </div>
     `;
 
+    article.querySelectorAll('.carousel-slide').forEach((slide, index) => {
+        const element = slide.querySelector('img, video');
+        if (element) {
+            blurUp(element, project.media[index].src);
+        }
+    });
     initializeCarousel(article.querySelector('[data-carousel]'));
     return article;
 }
@@ -495,7 +566,7 @@ function initializeCarousel(root) {
     const AUTO_MS = 18000;
     let activeIndex = 0;
     let timerId = null;
-    let isVisible = true;
+    let isVisible = !('IntersectionObserver' in window);
 
     const showSlide = (index) => {
         activeIndex = ((index % slides.length) + slides.length) % slides.length;
@@ -516,7 +587,7 @@ function initializeCarousel(root) {
             counter.textContent = `${activeIndex + 1} / ${slides.length}`;
         }
 
-        syncCarouselVideo(viewport, activeIndex);
+        syncCarouselVideo(viewport, activeIndex, isVisible);
     };
 
     const stopAutoplay = () => {
@@ -579,6 +650,7 @@ function initializeCarousel(root) {
         const observer = new IntersectionObserver(
             ([entry]) => {
                 isVisible = entry.isIntersecting;
+                syncCarouselVideo(viewport, activeIndex, isVisible);
                 if (isVisible) {
                     startAutoplay();
                 } else {
@@ -598,7 +670,8 @@ function initializeCarousel(root) {
     root._pauseCarousel = stopAutoplay;
 }
 
-function syncCarouselVideo(viewport, activeIndex) {
+// A video downloads and plays only while it is the front slide of a carousel on screen.
+function syncCarouselVideo(viewport, activeIndex, isVisible) {
     const slides = Array.from(viewport.querySelectorAll('.carousel-slide'));
     slides.forEach((slide, index) => {
         const video = slide.querySelector('video');
@@ -606,10 +679,13 @@ function syncCarouselVideo(viewport, activeIndex) {
             return;
         }
 
-        if (index === activeIndex) {
+        if (index === activeIndex && isVisible) {
             video.play().catch(() => {});
-        } else {
-            video.pause();
+            return;
+        }
+
+        video.pause();
+        if (index !== activeIndex && video.currentTime > 0) {
             video.currentTime = 0;
         }
     });
@@ -635,7 +711,18 @@ function openMediaLightbox(src, alt = '') {
         return;
     }
 
-    image.src = src;
+    // the light copy is already here; the original takes its place once it has arrived
+    image.src = displaySrc(src);
+    image.dataset.original = src;
+    if (displaySrc(src) !== src) {
+        const original = new Image();
+        original.src = src;
+        original.decode().then(() => {
+            if (image.dataset.original === src) {
+                image.src = src;
+            }
+        }).catch(() => {});
+    }
     image.alt = alt;
     image.classList.remove('is-zoomed');
     lightbox.classList.remove('hidden');
@@ -660,6 +747,7 @@ function closeMediaLightbox() {
     lightbox.setAttribute('aria-hidden', 'true');
     image.classList.remove('is-zoomed');
     image.removeAttribute('src');
+    delete image.dataset.original;
     document.documentElement.classList.remove('no-scroll');
     resumeAllCarousels();
 }
@@ -764,7 +852,7 @@ function renderPopupMedia(project) {
 
         return `
             <figure class="popup-media-card">
-                <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt || project.title)}" loading="lazy" />
+                <img src="${escapeHtml(displaySrc(media.src))}" alt="${escapeHtml(media.alt || project.title)}" loading="lazy" />
             </figure>
         `;
     }).join('');
@@ -820,7 +908,8 @@ function openPopup(projectId) {
                 }
                 return response.text();
             })
-            .then((markdown) => {
+            .then(async (markdown) => {
+                const { marked } = await import('https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js');
                 marked.setOptions({ breaks: true, gfm: true });
                 const target = content.querySelector('[data-markdown-slot]');
                 if (!target) {
