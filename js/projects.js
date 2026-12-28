@@ -15,8 +15,8 @@ export const portfolio = {
     metaDescription: 'Kenjicrafts Roblox Builder and Level Designer.',
     hero: {
         eyebrow: 'roblox builder and level designer',
-        name: 'kenjicrafts',
-        subtitle: 'Roblox Builder • World Builder',
+        name: 'KENJICRAFTS',
+        subtitle: 'Roblox Builder - World Builder',
         tagline: '',
         image: 'img/banner.mp4',
         primaryAction: null
@@ -68,15 +68,6 @@ export const portfolio = {
 };
 
 export const projects = [
-    {
-        id: 'project',
-        section: 'experience',
-        title: '',
-        year: '2026',
-        description: '',
-        facts: [],
-        images: []
-    },
     {
         id: 'obby-minigames-lobby',
         section: 'creations',
