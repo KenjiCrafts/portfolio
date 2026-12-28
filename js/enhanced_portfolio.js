@@ -162,9 +162,8 @@ function normalizeProject(project) {
         id: project.id || slugify(project.title),
         section: project.section || portfolio.sections[0]?.id || 'creations',
         title: project.title || 'Untitled project',
-        role: project.role || '',
         year: project.year || project.date || '',
-        description: project.description || 'Add short project description in js/projects.js.',
+        description: project.description || '',
         details: asArray(project.details),
         facts: asArray(project.facts),
         tools: asArray(project.tools || project.tags),
@@ -283,7 +282,6 @@ function setHeroBannerMedia(src, poster = '') {
 function renderHero() {
     const hero = portfolio.hero || {};
 
-    document.getElementById('hero-eyebrow').textContent = hero.eyebrow || '';
     document.getElementById('hero-name').textContent = hero.name || '';
     document.getElementById('hero-subtitle').textContent = hero.subtitle || '';
     document.getElementById('hero-tagline').textContent = hero.tagline || '';
@@ -364,13 +362,8 @@ function renderAbout() {
 
 function renderSectionHeaders() {
     (portfolio.sections || []).forEach((section) => {
-        const label = document.querySelector(`[data-section-label="${section.id}"]`);
         const title = document.querySelector(`[data-section-title="${section.id}"]`);
         const description = document.querySelector(`[data-section-description="${section.id}"]`);
-
-        if (label) {
-            label.textContent = section.kicker || section.navLabel || section.id;
-        }
 
         if (title) {
             title.textContent = section.title || section.id;
@@ -455,15 +448,15 @@ function createProjectLine(project) {
                 </div>
                 <div class="carousel-footer">
                     <button class="carousel-nav carousel-nav-prev" type="button" aria-label="Previous image">‹</button>
-                    <div class="carousel-dots"></div>
+                    <p class="carousel-counter"></p>
                     <button class="carousel-nav carousel-nav-next" type="button" aria-label="Next image">›</button>
                 </div>
             </div>
         </div>
 
         <div class="project-copy">
-            <p class="project-meta">${escapeHtml([project.role, project.year].filter(Boolean).join(' • '))}</p>
             <h3 class="project-title">${escapeHtml(project.title)}</h3>
+            ${project.year ? `<p class="project-date">${escapeHtml(project.year)}</p>` : ''}
             <p class="project-description">${formatTextWithLinks(project.description)}</p>
             ${factsMarkup}
         </div>
@@ -496,7 +489,7 @@ function initializeCarousel(root) {
 
     const viewport = root.querySelector('.carousel-viewport');
     const slides = Array.from(viewport.querySelectorAll('.carousel-slide'));
-    const dotsContainer = root.querySelector('.carousel-dots');
+    const counter = root.querySelector('.carousel-counter');
     const prevButton = root.querySelector('.carousel-nav-prev');
     const nextButton = root.querySelector('.carousel-nav-next');
     const AUTO_MS = 18000;
@@ -519,10 +512,8 @@ function initializeCarousel(root) {
             slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
         });
 
-        if (dotsContainer) {
-            Array.from(dotsContainer.children).forEach((dot, dotIndex) => {
-                dot.classList.toggle('active', dotIndex === activeIndex);
-            });
+        if (counter && slides.length > 1) {
+            counter.textContent = `${activeIndex + 1} / ${slides.length}`;
         }
 
         syncCarouselVideo(viewport, activeIndex);
@@ -546,22 +537,6 @@ function initializeCarousel(root) {
             showSlide(activeIndex + 1);
         }, AUTO_MS);
     };
-
-    if (slides.length > 1 && dotsContainer) {
-        slides.forEach((_, index) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'carousel-dot';
-            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-            dot.addEventListener('click', () => {
-                showSlide(index);
-                startAutoplay();
-            });
-            dotsContainer.appendChild(dot);
-        });
-    } else if (dotsContainer) {
-        dotsContainer.innerHTML = '';
-    }
 
     if (slides.length <= 1) {
         if (prevButton) {
@@ -810,8 +785,8 @@ function renderPopupBase(project) {
                 ${renderPopupMedia(project)}
             </div>
             <div class="popup-copy-block">
-                <p class="project-meta">${escapeHtml([project.role, project.year].filter(Boolean).join(' • '))}</p>
                 <h4>${escapeHtml(project.title)}</h4>
+                ${project.year ? `<p class="project-date">${escapeHtml(project.year)}</p>` : ''}
                 <p class="popup-description">${formatTextWithLinks(project.description)}</p>
                 <div class="popup-detail-text">
                     ${detailsMarkup}

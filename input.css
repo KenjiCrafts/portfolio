@@ -263,16 +263,14 @@ body::before {
   text-align: center;
 }
 
-.hero-eyebrow,
-.section-kicker,
-.popup-kicker,
-.project-meta,
+.project-date,
 .carousel-counter {
   margin: 0;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: rgba(247, 243, 234, 0.62);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: rgba(247, 243, 234, 0.72);
 }
 
 .hero-name,
@@ -822,27 +820,9 @@ body::before {
   display: none;
 }
 
-.carousel-dots {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  min-height: 0.7rem;
-}
-
-.carousel-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  padding: 0;
-  cursor: pointer;
-  transition: background 180ms ease, transform 180ms ease, width 180ms ease;
-}
-
-.carousel-dot.active {
-  width: 1.35rem;
-  background: rgba(255, 255, 255, 0.96);
+.carousel-counter {
+  min-width: 3rem;
+  text-align: center;
 }
 
 .media-lightbox {
@@ -1024,7 +1004,6 @@ body::before {
 
 .popup-close {
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
   padding: 0.75rem 1rem;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);

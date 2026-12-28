@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "edit": "node editor/server.mjs",
     "build": "tailwindcss -i ./input.css -o ./output.css --watch",
     "build:once": "tailwindcss -i ./input.css -o ./output.css",
     "serve": "live-server",

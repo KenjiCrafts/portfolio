@@ -59,4 +59,18 @@ npm run serve
 
 ## Edit content
 
-- Portfolio text, sections, projects, ...: `js/projects.js`
+```bash
+npm run edit
+```
+
+Opens the site in your browser, ready to edit (it works without `npm install`):
+
+- Click any text to change it. Select words in a project's text to turn them into a link.
+- Drop images or videos on a project, the banner, the photo or a gamejam. Drag thumbnails to reorder them.
+- Drop graphics on **Add project** to start a new project with them.
+- Changes save by themselves. **Publish** sends `js/projects.js` and `img/` to GitHub, which updates the site.
+
+Earlier versions and deleted graphics are kept in `.editor-backup/`, on your computer only.
+The editor lives in `editor/` and is not part of the published site.
+
+You can still edit `js/projects.js` by hand.

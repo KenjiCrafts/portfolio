@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit portfolio</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="app.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header class="bar">
+        <div class="segments" role="group" aria-label="Mode" data-segments="mode">
+            <button type="button" data-value="edit" aria-pressed="true">Edit</button>
+            <button type="button" data-value="preview" aria-pressed="false">Preview</button>
+        </div>
+        <div class="segments" role="group" aria-label="Screen size" data-segments="size">
+            <button type="button" data-value="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-value="phone" aria-pressed="false">Phone</button>
+        </div>
+        <div class="pair">
+            <button type="button" id="undo" disabled>Undo</button>
+            <button type="button" id="redo" disabled>Redo</button>
+        </div>
+        <p id="status" role="status"></p>
+        <button type="button" id="open-library">Graphics</button>
+        <button type="button" id="open-info">Site info</button>
+        <button type="button" id="open-publish" class="primary" disabled>Publish</button>
+    </header>
+
+    <main id="stage" data-size="desktop"></main>
+
+    <div id="toast" role="status" hidden></div>
+
+    <dialog id="library" aria-labelledby="library-title">
+        <div class="dialog-head">
+            <h2 id="library-title">Graphics</h2>
+            <button type="button" data-upload>Upload</button>
+            <button type="button" data-add class="primary" hidden>Add</button>
+            <button type="button" data-close>Close</button>
+        </div>
+        <div class="tiles"></div>
+        <input type="file" multiple hidden>
+    </dialog>
+
+    <dialog id="info" aria-labelledby="info-title">
+        <form method="dialog">
+            <div class="dialog-head">
+                <h2 id="info-title">Site info</h2>
+                <button type="submit">Close</button>
+            </div>
+            <label>Browser tab title <input name="siteTitle" autocomplete="off"></label>
+            <label>Description in search results <textarea name="metaDescription" rows="2"></textarea></label>
+            <label>Scrolling text beside About <input name="sideLabel" autocomplete="off"></label>
+        </form>
+    </dialog>
+
+    <dialog id="publish" aria-labelledby="publish-title">
+        <div class="dialog-head">
+            <h2 id="publish-title">Publish these changes?</h2>
+        </div>
+        <div class="publish-body"></div>
+        <div class="dialog-foot">
+            <button type="button" data-close>Cancel</button>
+            <button type="button" data-confirm class="primary">Publish</button>
+        </div>
+    </dialog>
+</body>
+</html>
