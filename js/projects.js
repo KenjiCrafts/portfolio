@@ -26,7 +26,7 @@ export const portfolio = {
         sideLabel: 'about me',
         image: 'img/profile.png',
         paragraphs: [
-            "Hey! My name is Kenji. I joined Roblox in November 2017 and kept coming back because I loved seeing how worlds are built.",
+            'Hey! My name is Kenji. I joined Roblox in November 2017 and kept coming back because I loved seeing how worlds are built.',
             "I started building seriously in 2024 when I got my first laptop. Since then I've focused on decoration, level flow and making each scene feel clear at first glance.",
             'This portfolio keeps things simple: a few selected creations, a few progress snapshots, and space to keep growing with each new map.'
         ]
@@ -68,7 +68,15 @@ export const portfolio = {
 };
 
 export const projects = [
-    // project 1
+    {
+        id: 'project',
+        section: 'experience',
+        title: '',
+        year: '2026',
+        description: '',
+        facts: [],
+        images: []
+    },
     {
         id: 'obby-minigames-lobby',
         section: 'creations',
@@ -88,9 +96,6 @@ export const projects = [
         tools: ['Roblox Studio', 'Set Dressing', 'Lighting'],
         images: ['img/hl3.png', 'img/hl3_B.png']
     },
-    // project 2
-
-    // project 3
     {
         id: 'builder-journey',
         section: 'experience',
@@ -110,7 +115,7 @@ export const projects = [
         tools: ['Level Flow', 'Iteration', 'World Building'],
         image: ['img/obby.png', 'img/lobby.png', 'img/overall.png', 'img/banner.mp4']
     },
-        {
+    {
         id: 'builder-journey',
         section: 'experience',
         title: 'Mayor of Honor',
